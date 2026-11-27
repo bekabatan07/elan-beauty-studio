@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bekabatan07.github.io/elan-beauty-studio/sitemap.xml
+
+# ELAN Beauty Studio - portfolio demonstration site

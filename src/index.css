@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-300-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/jost-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jost-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jost-500.woff2") format("woff2");
+}
+
+@theme {
+  --color-cream: #f5f0e8;
+  --color-cream-deep: #ece2d4;
+  --color-paper: #fffdf9;
+  --color-beige: #d8c9b8;
+  --color-ink: #191817;
+  --color-ink-soft: #4b4642;
+  --color-bronze: #a98562;
+  --color-bronze-deep: #7a5c3f;
+
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-bronze);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-bronze-deep);
+    outline-offset: 4px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@utility container-lux {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 3.5rem;
+  }
+  @media (min-width: 1440px) {
+    padding-inline: 4.5rem;
+  }
+}
+
+@utility section-pad {
+  padding-block: 5.5rem;
+  @media (min-width: 768px) {
+    padding-block: 7.5rem;
+  }
+  @media (min-width: 1280px) {
+    padding-block: 9rem;
+  }
+}
+
+@utility hairline {
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 900ms var(--ease-lux),
+      transform 900ms var(--ease-lux);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-img {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1200ms var(--ease-lux);
+  }
+
+  .reveal-img.is-visible {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 500ms var(--ease-lux);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background-color: transparent;
+    padding: 0.85rem 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 300;
+    color: var(--color-ink);
+    transition: border-color 300ms ease, background-color 300ms ease;
+  }
+
+  .field-input::placeholder {
+    color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+
+  .field-input:hover {
+    border-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-bronze-deep);
+    background-color: var(--color-paper);
+  }
+
+  .field-input[aria-invalid="true"] {
+    border-color: #9b3d2f;
+    background-color: #fff8f5;
+  }
+
+  .field-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .footer-wordmark::after {
+    content: "ÉLAN";
+    display: block;
+    transform: translateY(16%);
+    font-family: var(--font-serif);
+    font-size: 27vw;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--color-cream) 4.5%, transparent);
+    white-space: nowrap;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes clip-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-rise {
+  animation: rise 1100ms var(--ease-lux) both;
+}
+
+.animate-clip {
+  animation: clip-in 1400ms var(--ease-lux) both;
+}
+
+.animate-fade {
+  animation: fade 700ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
